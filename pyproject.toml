@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sceb-mcv"
+version = "0.1.0"
+description = "Self-Calibrated Per-Gene & Per-Cell Empirical Bayes Multi-Scale Diffusion for scRNA-seq UMI Count Denoising"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = [
+    "numpy>=1.23",
+    "scipy>=1.10",
+    "scikit-learn>=1.2",
+]
+
+[project.optional-dependencies]
+io = ["h5py>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sceb_mcv*"]

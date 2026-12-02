@@ -1,0 +1,72 @@
+{
+  "ground_truth_jensen_audit": {
+    "EXACT_GROUND_TRUTH": {
+      "true_log1p_mse": 6.0228069035604423e-33,
+      "cell_pearson_r": 0.9999999999999996,
+      "op_log_mse": 0.8767332897996922,
+      "pois_cell_nll": 0.008897214414703388
+    },
+    "no_denoising": {
+      "true_log1p_mse": 0.5356969370794369,
+      "cell_pearson_r": 0.7506409361472111,
+      "op_log_mse": 0.7495575747199771,
+      "pois_cell_nll": 0.04938031754451888
+    },
+    "magic_sqrt": {
+      "true_log1p_mse": 0.1690501183538186,
+      "cell_pearson_r": 0.9357315942070864,
+      "op_log_mse": 0.5704667804098869,
+      "pois_cell_nll": 0.015243747257328917
+    },
+    "knn_smoothing": {
+      "true_log1p_mse": 0.12135317899524613,
+      "cell_pearson_r": 0.939308467097375,
+      "op_log_mse": 0.9101704557176858,
+      "pois_cell_nll": 0.014286237258032514
+    },
+    "mcv_diffusion": {
+      "true_log1p_mse": 0.19255711842541487,
+      "cell_pearson_r": 0.9264406709157725,
+      "op_log_mse": 0.49005455302567197,
+      "pois_cell_nll": 0.018483927412427235
+    },
+    "scEB-MCV": {
+      "true_log1p_mse": 0.056215763788883086,
+      "cell_pearson_r": 0.9713434154639209,
+      "op_log_mse": 0.9096525189248048,
+      "pois_cell_nll": 0.010367064759837228
+    }
+  },
+  "null_gene_correlation_audit": {
+    "no_denoising": {
+      "null_std": 0.49566044903014683,
+      "mean_abs_r": 0.041311508811501765,
+      "p99_abs_r": 0.13703252750357606,
+      "frac_gt_03": 0.0
+    },
+    "magic_sqrt": {
+      "null_std": 0.1085392532607598,
+      "mean_abs_r": 0.5870753389091972,
+      "p99_abs_r": 0.8892473456685358,
+      "frac_gt_03": 0.9056565656565656
+    },
+    "knn_smoothing": {
+      "null_std": 0.1923423113027285,
+      "mean_abs_r": 0.1608021235497122,
+      "p99_abs_r": 0.4851363169817365,
+      "frac_gt_03": 0.1319191919191919
+    },
+    "mcv_diffusion": {
+      "null_std": 0.07344881159713246,
+      "mean_abs_r": 0.6638438518303628,
+      "p99_abs_r": 0.9842117443078079,
+      "frac_gt_03": 0.8660606060606061
+    },
+    "scEB-MCV": {
+      "null_std": 0.08152040548813849,
+      "mean_abs_r": 0.1957135135195589,
+      "p99_abs_r": 0.6509139851839734,
+      "frac_gt_03": 0.22525252525252526
+    }
+  }
+}
