@@ -4,16 +4,18 @@ name: sceb_mcv
 label: scEB-MCV
 summary: Self-calibrated per-gene and per-cell Empirical Bayes multi-scale diffusion for UMI count denoising.
 description: |
-  scEB-MCV builds an adaptive-bandwidth cell-cell diffusion operator P on PCA of library-normalized
-  sqrt counts, computes Rao-Blackwellized library-size-weighted multi-scale linear rate estimators
-  B^(t) = (P^t X) / (P^t L) alongside the global gene baseline, and uses disjoint inner molecular
-  cross-validation on training counts only to fit per-gene hierarchical Empirical Bayes multi-scale
-  simplex weights and depth-invariant per-gene inverse overdispersion alpha_g. It outputs the exact
-  Poisson-Gamma posterior mean at full training depth L_c.
+  scEB-MCV builds an adaptive-bandwidth cell-cell Markov diffusion operator P on PCA of
+  library-normalized sqrt counts, constructs Rao-Blackwellized library-size-weighted
+  multi-scale linear rate estimators B^(t) = (P^t X) / (P^t L) alongside the global gene
+  baseline, and uses disjoint inner molecular cross-validation on training counts only to
+  learn per-gene hierarchical Empirical Bayes multi-scale simplex weights and depth-invariant
+  per-gene inverse overdispersion alpha_g. It outputs the exact Poisson-Gamma posterior mean
+  at full sequencing depth L_c, running on CPU in memory-bounded gene chunks.
 references:
   doi:
     - 10.1101/786269
 links:
+  documentation: https://github.com/dylantirandaz/sceb-mcv#readme
   repository: https://github.com/dylantirandaz/sceb-mcv
 info:
   preferred_normalization: counts
@@ -41,8 +43,8 @@ engines:
     image: openproblems/base_python:1
     setup:
       - type: python
-        packages:
-          - git+https://github.com/dylantirandaz/sceb-mcv.git
+        pip:
+          - scikit-learn>=1.2
 
 runners:
   - type: executable
