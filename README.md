@@ -96,7 +96,7 @@ Appending 100 independent constant-rate Poisson null genes ($X^{\text{null}}_{cg
 
 ---
 
-## Honest Limitations & What Remains Unverified
+## Honest Limitations 
 - **Not yet tested on full-length non-UMI protocols (Smart-seq2 / read counts):** Binomial UMI thinning assumes Poisson-like molecule capture; non-UMI read counts with PCR amplification overdispersion may violate that assumption.
 - **Not yet compared directly against GPU foundation models (`scPRINT`, `DCA`) or R-only `SAVER`/`ALRA`:** All comparators above are pure-Python CPU methods reproduced locally.
 - **Null-gene correlation:** While `scEB-MCV` cuts spurious correlations 4× relative to `MAGIC` and `mcv_diffusion`, it does not reach `0%` because `normalize_log_cp10k` divides by total cell expression and a mild hierarchical prior shrinks sparse null genes partially toward `w_glob`.
